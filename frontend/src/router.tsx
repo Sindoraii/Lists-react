@@ -1,5 +1,5 @@
 import { createBrowserRouter } from 'react-router-dom'
-import Layout from './components/Layout'
+import Layout from './components/common/Layout/Layout'
 import RootPage from './pages/RootPage'
 
 export const router = createBrowserRouter([
@@ -9,6 +9,24 @@ export const router = createBrowserRouter([
       {
         path: '/',
         element: <RootPage />,
+      },
+    ],
+  },
+  {
+    element: <Layout />,
+    children: [
+      {
+        path: '/virtualization',
+        element: <h2>Virtual List</h2>,
+      },
+    ],
+  },
+  {
+    element: <Layout />,
+    children: [
+      {
+        path: '/pagination',
+        element: <h2>Pagination</h2>,
       },
     ],
   },

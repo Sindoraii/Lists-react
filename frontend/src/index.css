@@ -1,8 +1,4 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@import '../node_modules/modern-normalize/modern-normalize.css';
 
 :root,
 body,
