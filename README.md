@@ -1,4 +1,5 @@
 ## List Rendering
+
 This project is a portfolio demonstration of optimizing list rendering in React + TS. 
 The goal is not just to display a list of tasks, but to show, through working implementations.
 
@@ -8,7 +9,10 @@ There are two core strategies for handling large lists, each as a self-contained
 
 Each strategy is built as a reusable, isolated component, so the codebase serves as a reference for how to apply these techniques in a real React application.
 
+---
+
 ### How to run dev server
+
 
 #### Frontend
 
@@ -27,12 +31,16 @@ npm run dev
 
 The app will be available at `http://localhost:5173`.
 
+---
+
 ### Data source 
 `frontend/src/data/localTasksListSource.ts`
 
 Static generator-function, that synchronously returns a list of Task objects.
 
 `Count` parameter is length of the returned list
+
+---
 
 ### Data Model
 #### createTasksList result
