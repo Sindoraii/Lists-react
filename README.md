@@ -1,6 +1,16 @@
-## How to run dev server
+## List Rendering
+This project is a portfolio demonstration of optimizing list rendering in React + TS. 
+The goal is not just to display a list of tasks, but to show, through working implementations.
 
-### Frontend
+There are two core strategies for handling large lists, each as a self-contained example:
+- **Pagination** — rendering data in discrete chunks, giving users explicit control over navigation.
+- **Virtualization** — rendering only the items currently visible in the viewport, keeping the DOM small even when the underlying dataset contains thousands of entries.
+
+Each strategy is built as a reusable, isolated component, so the codebase serves as a reference for how to apply these techniques in a real React application.
+
+### How to run dev server
+
+#### Frontend
 
 Navigate to the `frontend` directory and install dependencies:
 
@@ -16,8 +26,6 @@ npm run dev
 ```
 
 The app will be available at `http://localhost:5173`.
-
-## Data Source and Data Model
 
 ### Data source 
 `frontend/src/data/localTasksListSource.ts`
