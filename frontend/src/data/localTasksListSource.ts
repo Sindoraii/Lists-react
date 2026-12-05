@@ -71,7 +71,7 @@ function addDays(date: Date, days: number): Date {
   return new Date(date.getTime() + days * MS_IN_DAY)
 }
 
-function formatDate(date: Date): DateString {
+export function formatDate(date: Date): DateString {
   const day = String(date.getDate()).padStart(2, '0')
   const month = String(date.getMonth() + 1).padStart(2, '0')
   return `${day}-${month}-${date.getFullYear()}`

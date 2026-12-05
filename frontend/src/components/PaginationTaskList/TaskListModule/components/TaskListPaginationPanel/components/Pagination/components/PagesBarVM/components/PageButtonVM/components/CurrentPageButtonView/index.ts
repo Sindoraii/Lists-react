@@ -1,0 +1,1 @@
+export {CurrentPageButtonView} from "./CurrentPageButtonView";

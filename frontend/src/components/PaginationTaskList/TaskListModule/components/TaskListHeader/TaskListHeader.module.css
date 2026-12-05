@@ -1,0 +1,15 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+}
+
+.titleContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.todayDate {
+    margin-right: 2rem;
+}

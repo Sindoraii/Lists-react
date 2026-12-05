@@ -1,0 +1,6 @@
+.currentButton {
+    padding: 8px 16px;
+    border-radius: var(--border-radius-8);
+    background-color: var(--color-bg-brand);
+    cursor: auto;
+}

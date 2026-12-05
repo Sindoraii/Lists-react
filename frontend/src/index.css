@@ -5,8 +5,105 @@ body,
 #root {
   height: 100%;
   margin: 0;
+  --color-text-primary: #1C2024;
+  --color-text-secondary: rgb(0 7 20 / 0.7);
+  --color-text-disabled: rgb(0 7 20 / 0.4);
+  --color-border-separator: rgb(0 0 47 / 0.149);
+  --color-border-focused: #3E63DD;
+  --color-bg-field: rgb(0 0 85/ 0.0235);
+  --color-bg-hovered: #F0F0F3;
+  --color-bg-primary-white: #FFFFFF;
+  --color-bg-brand: rgb(178 196 255 / 0.45);
+  --color-isOverdue-bg: #FFDBDC;
+  --border-radius-8: 8px;
 }
 
 body {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: -apple-system, Inter, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1,h2,h3,h4,h5,h6 {
+  margin: 0;
+  color: var(--color-text-primary);
+}
+
+h1 {
+  font-size: 2.1875rem;
+  font-weight: 500;
+  letter-spacing: -1px;
+  line-height: 1.14;
+}
+
+h2 {
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.5px;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.08px;
+  color: var(--color-text-secondary);
+}
+
+h4 {
+  margin-bottom: 0.5rem;
+}
+
+h5 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+p, span, time, button {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+input:focus {
+  outline: 2px solid var(--color-border-focused);
+}
+
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible  {
+  outline: 2px solid var(--color-border-focused);
+}
+
+ul, li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+dt, dl, dd {
+  margin: 0;
+}
+
+dt {
+  font-weight: 500;
+  padding-bottom: 0.5rem;
+  color: var(--color-text-primary);
+}
+
+dd {
+  padding-bottom: 0.125rem;
+  color: var(--color-text-secondary);
+}
+
+small {
+  font-size: 14px;
 }

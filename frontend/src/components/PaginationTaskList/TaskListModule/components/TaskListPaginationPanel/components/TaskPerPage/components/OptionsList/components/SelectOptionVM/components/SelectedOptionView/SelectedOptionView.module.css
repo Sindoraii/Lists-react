@@ -1,0 +1,5 @@
+.item {
+    border-bottom: 1px solid var(--color-border-separator);
+    background-color: var(--color-bg-brand);
+    padding: 8px 16px;
+}

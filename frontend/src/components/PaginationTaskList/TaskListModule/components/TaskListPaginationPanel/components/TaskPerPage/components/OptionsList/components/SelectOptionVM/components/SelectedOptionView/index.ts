@@ -1,0 +1,1 @@
+export {SelectedOptionView} from './SelectedOptionView';
