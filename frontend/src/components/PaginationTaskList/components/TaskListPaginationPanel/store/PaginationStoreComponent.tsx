@@ -4,7 +4,6 @@ import {calcAmountPages} from "./utils/calcAmountPages";
 import {OPTIONS} from "../components/TaskPerPage/TaskPerPage";
 
 const INITIAL_CURRENT_PAGE = 1;
-
 export const PaginationStoreComponent = (props) => {
     const {children, amountTasks} = props;
 

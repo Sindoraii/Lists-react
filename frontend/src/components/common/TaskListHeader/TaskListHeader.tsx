@@ -1,7 +1,8 @@
 import React from "react";
 import styles from "./TaskListHeader.module.css";
-import {formatDate} from "../../../../../data/localTasksListSource";
-export const TaskListHeader:React.FC = () => {
+import {formatDate} from "../../../data/localTasksListSource";
+
+export const TaskListHeader: React.FC = () => {
     const todayDataObj = new Date();
 
     return (
@@ -12,9 +13,11 @@ export const TaskListHeader:React.FC = () => {
             </div>
             <dl className={styles.todayDate}>
                 <dt>Today</dt>
-                <dd><time dateTime={formatDate(todayDataObj)}>
-                    {formatDate(todayDataObj)}
-                </time></dd>
+                <dd>
+                    <time dateTime={formatDate(todayDataObj)}>
+                        {formatDate(todayDataObj)}
+                    </time>
+                </dd>
             </dl>
         </header>
     )
