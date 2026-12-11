@@ -1,4 +1,4 @@
-import React, {useRef, useState} from "react";
+import React, {useState} from "react";
 import {
     RESULT_VALIDATION_EMPTY,
     RESULT_VALIDATION_FAILED,
@@ -6,13 +6,14 @@ import {
     validateInputValue
 } from "./utils/validateInputValue";
 import styles from "./GoToPageInput.module.css";
+import type {GoToPageInputPropsType} from "./types";
 
-export const GoToPageInput: React.FC = (props) => {
+export const GoToPageInput = (props:GoToPageInputPropsType) => {
     const {currentPage, amountPages, setCurrentPage} = props;
     const [enteredValue, setEnteredValue] = useState(currentPage);
-    const [isInvalid, setIsInvalid] = useState(null);
+    const [isInvalid, setIsInvalid] = useState(false);
 
-    function onBlurHandler(str) {
+    function onBlurHandler(str:string) {
         let number = +str;
         const validationResult = validateInputValue(number, amountPages);
 

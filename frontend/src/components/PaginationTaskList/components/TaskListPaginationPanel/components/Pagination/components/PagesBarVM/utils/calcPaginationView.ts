@@ -1,7 +1,7 @@
-export const calcPaginationView = (currentPage, amountPages) => {
+export const calcPaginationView = (currentPage:number, amountPages:number) => {
     const paginationView = [];
 
-    const generateId = (number) => {
+    const generateId = (number:number) => {
         return Math.random() * 0.5 + number;
     }
 

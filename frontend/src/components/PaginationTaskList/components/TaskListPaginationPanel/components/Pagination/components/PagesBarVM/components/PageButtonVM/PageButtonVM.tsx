@@ -1,8 +1,7 @@
-import React from "react";
 import {CurrentPageButtonView} from "./components/CurrentPageButtonView";
 import {PageButtonView} from "./components/PageButtonView";
 
-export const PageButtonVM: React.FC = (props) => {
+export const PageButtonVM = (props) => {
     const {page, currentPage} = props;
 
     if(page.page === currentPage) {

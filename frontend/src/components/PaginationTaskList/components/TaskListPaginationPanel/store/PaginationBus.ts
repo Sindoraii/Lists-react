@@ -1,2 +1,3 @@
 import {createContext} from "react";
-export const PaginationBus = createContext(null);
+import type {PaginationCtx} from "./types";
+export const PaginationBus = createContext<PaginationCtx | null>(null);

@@ -1,10 +1,9 @@
-import React from "react";
 import {TaskListItem} from "./components/TaskListItem";
 import {calculateDeadline} from "./utils/calculateDeadline";
 import type {TaskListItemPropsType} from "./types";
 import {TaskListItemOverdue} from "./components/TaskListItemOverdue";
 
-export const TaskListItemVM: React.FC<TaskListItemPropsType> = (props) => {
+export const TaskListItemVM = (props:TaskListItemPropsType) => {
     const {task} = props;
     const isOverdue = calculateDeadline(task.deadlineDate);
 

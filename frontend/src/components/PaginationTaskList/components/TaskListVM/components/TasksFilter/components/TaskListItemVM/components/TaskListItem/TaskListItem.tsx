@@ -1,9 +1,8 @@
-import React from "react";
 import styles from "./TaskListItem.module.css";
 import type {TaskListItemPropsType} from "../../types";
 import {getDescriptionSize} from "../commons/utils/getDescriptionSize";
 
-export const TaskListItem: React.FC<TaskListItemPropsType> = (props) => {
+export const TaskListItem = (props:TaskListItemPropsType) => {
     const {task} = props;
 
     return (

@@ -1,6 +1,4 @@
-import React from "react";
-
-export const TaskListEmptyView: React.FC = () => {
+export const TaskListEmptyView = () => {
     return (
         <h4>
             Tasks are not found

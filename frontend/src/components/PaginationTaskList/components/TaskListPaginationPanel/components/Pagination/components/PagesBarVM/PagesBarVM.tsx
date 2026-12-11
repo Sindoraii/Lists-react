@@ -1,12 +1,12 @@
-import React, {useContext} from "react";
 import {PaginationBus} from "../../../../store";
 import {calcPaginationView} from "./utils/calcPaginationView";
 import {PageButtonVM} from "./components/PageButtonVM";
 import styles from "./PagesBarVM.module.css";
 import {DotsView} from "./components/DotsView";
+import {useContextWrapper} from "../../../../../../../common/hooks/useContextWrapper";
 
-export const PagesBarVM: React.FC = () => {
-    const {pagination} = useContext(PaginationBus);
+export const PagesBarVM = () => {
+    const {pagination} = useContextWrapper(PaginationBus);
     const paginationElements = calcPaginationView(pagination.currentPage, pagination.amountPages)
 
     return (
