@@ -1,0 +1,1 @@
+export {PagesBarVM} from "./PagesBarVM";

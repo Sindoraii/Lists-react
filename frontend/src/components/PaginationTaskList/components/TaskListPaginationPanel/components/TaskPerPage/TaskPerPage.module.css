@@ -1,0 +1,25 @@
+.container {
+    display: flex;
+    justify-content: end;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.label {
+    color: var(--color-text-secondary);
+}
+
+.select {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    width: 6.5625rem;
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
+    appearance: none;
+    border-radius: var(--border-radius-8);
+    border: 1px solid var(--color-border-separator);
+}
+
+.arrowIcon {
+    color: var(--color-text-secondary)
+}
