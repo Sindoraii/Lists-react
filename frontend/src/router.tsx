@@ -19,7 +19,7 @@ export const router = createBrowserRouter([
     children: [
       {
         path: '/virtualization',
-        element: <h2>Vitrualization page</h2>,
+        element: <h2>Virtualization list page</h2>,
       },
     ],
   },

@@ -1,8 +1,7 @@
-import React from "react";
 import type {UnselectedOptionViewPropsType} from "./types";
 import styles from "./UnselectedOptionView.module.css";
 
-export const UnselectedOptionView: React.FC<UnselectedOptionViewPropsType> = (props) => {
+export const UnselectedOptionView = (props:UnselectedOptionViewPropsType) => {
     const {value, setTaskPerPage} = props;
 
     return (

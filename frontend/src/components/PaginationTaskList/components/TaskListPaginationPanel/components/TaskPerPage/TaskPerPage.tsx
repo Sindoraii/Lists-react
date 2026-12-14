@@ -1,4 +1,4 @@
-import React, {useRef, useState, useEffect} from "react";
+import {useRef, useState, useEffect, useCallback} from "react";
 import {PaginationBus} from "../../store";
 import {checkFreeSpace} from "./utils/checkFreeSpace";
 import KeyboardArrowDownRoundedIcon from '@mui/icons-material/KeyboardArrowDownRounded';
@@ -7,28 +7,32 @@ import styles from "./TaskPerPage.module.css";
 import {OptionsList} from "./components/OptionsList";
 import {useContextWrapper} from "../../../../../common/hooks/useContextWrapper";
 
+export type DirectionType = 'up' | 'down' ;
 export const OPTIONS = [10, 50, 100, 500, 1000];
-export const TaskPerPage: React.FC = () => {
+export const TaskPerPage = () => {
     const {pagination} = useContextWrapper(PaginationBus);
-    const select = useRef(null);
+    const select = useRef<HTMLDivElement | null>(null);
     const [isOpen, setIsOpen] = useState(false);
-    const [direction, setDirection] = useState(null);
+    const [direction, setDirection] = useState<DirectionType>("up");
+
+    const handleOptionList = useCallback((e:MouseEvent) => {
+        const refNode = select.current;
+        if (isOpen) {
+            setIsOpen(false);
+        } else {
+            if(!refNode) return;
+            if (refNode.contains(e.target as Node)) {
+                setIsOpen(true);
+                setDirection(() => checkFreeSpace(refNode, OPTIONS.length));
+            }
+        }
+    },[isOpen])
 
     useEffect(() => {
         document.addEventListener('click', handleOptionList);
-        function handleOptionList(e) {
-            if (isOpen) {
-                setIsOpen(false);
-            } else {
-                if (select?.current.contains(e.target)) {
-                    setIsOpen(true);
-                    setDirection(() => checkFreeSpace(select.current, OPTIONS.length));
-                }
-            }
-        }
 
         return () => document.removeEventListener('click', handleOptionList);
-    }, [isOpen]);
+    }, [isOpen,select]);
 
 
     return (

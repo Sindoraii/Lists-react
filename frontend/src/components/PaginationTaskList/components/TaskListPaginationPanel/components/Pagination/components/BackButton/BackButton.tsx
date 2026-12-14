@@ -1,9 +1,8 @@
-import React from "react";
 import {PaginationBus} from "../../../../store";
 import styles from "./BackButton.module.css"
 import NavigateBeforeRoundedIcon from '@mui/icons-material/NavigateBeforeRounded';
 import {useContextWrapper} from "../../../../../../../common/hooks/useContextWrapper";
-export const BackButton: React.FC = () => {
+export const BackButton = () => {
     const {pagination, handlers} = useContextWrapper(PaginationBus);
 
     return (

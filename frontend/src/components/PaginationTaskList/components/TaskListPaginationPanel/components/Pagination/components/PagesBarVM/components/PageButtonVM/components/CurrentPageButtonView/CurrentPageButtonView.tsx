@@ -1,7 +1,10 @@
-import React from "react";
 import styles from "./CurrentPageButtonView.module.css";
 
-export const CurrentPageButtonView: React.FC = (props) => {
+type CurrentPageButtonViewPropsType = {
+    value:number
+}
+
+export const CurrentPageButtonView = (props:CurrentPageButtonViewPropsType) => {
     const {value} = props;
 
     return (

@@ -1,8 +1,7 @@
-import React from "react";
 import styles from "./TaskListHeader.module.css";
 import {formatDate} from "../../../data/localTasksListSource";
 
-export const TaskListHeader: React.FC = () => {
+export const TaskListHeader = () => {
     const todayDataObj = new Date();
 
     return (

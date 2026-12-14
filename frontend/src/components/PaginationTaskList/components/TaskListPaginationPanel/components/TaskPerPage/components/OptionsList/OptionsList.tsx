@@ -1,9 +1,8 @@
-import React from "react";
 import {SelectOptionVM} from "./components/SelectOptionVM";
 import type {OptionsListPropsType} from "./types";
 import styles from "./OptionsList.module.css";
 
-export const OptionsList: React.FC<OptionsListPropsType> = (props) => {
+export const OptionsList = (props:OptionsListPropsType) => {
     const {options, directions} = props;
 
     return (

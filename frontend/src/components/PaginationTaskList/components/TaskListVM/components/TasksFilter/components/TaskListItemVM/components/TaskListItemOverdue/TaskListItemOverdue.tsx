@@ -1,9 +1,8 @@
-import React from "react";
 import styles from "./TaskListItemOverdue.module.css";
 import type {TaskListItemPropsType} from "../../types";
 import {getDescriptionSize} from "../commons/utils/getDescriptionSize";
 
-export const TaskListItemOverdue: React.FC<TaskListItemPropsType> = (props) => {
+export const TaskListItemOverdue = (props:TaskListItemPropsType) => {
     const {task} = props;
 
     return (
@@ -15,7 +14,7 @@ export const TaskListItemOverdue: React.FC<TaskListItemPropsType> = (props) => {
                             {task.title}
                         </h4>
                         <p className={styles.description}>
-                            {getDescriptionSize(task.description)}
+                            {task.description && getDescriptionSize(task.description)}
                         </p>
                     </header>
 

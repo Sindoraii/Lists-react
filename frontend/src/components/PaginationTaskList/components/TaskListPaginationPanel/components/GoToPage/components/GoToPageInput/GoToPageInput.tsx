@@ -10,7 +10,7 @@ import type {GoToPageInputPropsType} from "./types";
 
 export const GoToPageInput = (props:GoToPageInputPropsType) => {
     const {currentPage, amountPages, setCurrentPage} = props;
-    const [enteredValue, setEnteredValue] = useState(currentPage);
+    const [enteredValue, setEnteredValue] = useState<string | number>(currentPage);
     const [isInvalid, setIsInvalid] = useState(false);
 
     function onBlurHandler(str:string) {
