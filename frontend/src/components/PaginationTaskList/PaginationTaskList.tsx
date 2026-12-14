@@ -6,7 +6,7 @@ import {PaginationStoreComponent} from "./components/TaskListPaginationPanel/sto
 import createTasksList from "../../data/localTasksListSource";
 import styles from "./PaginationTaskList.module.css";
 
-//todo: change location for virtual list and pagination list at the same time
+// stub data for tasks
 const TASKS = createTasksList(10000);
 
 export const PaginationTaskList = () => {

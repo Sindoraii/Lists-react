@@ -1,35 +1,3 @@
-## Meta
-
-### Technical description
-Render static list of items
-
-### Set of FP
-- DataSource
-- ListContainer
-- ListItem
-- ListItemView
-- ActiveWindowManager (Intersection Observer based)
-
-### Set of FP implementations
-// TODO
-
-### Environment Modules
-- no modules
-
-## Prerequisites
-### Programming
-- TBD
-### JS
-- Arrays
-- Callback functions
-### Web API
-- View manipulation (DOM, React, Vue, Angular, other)
-- Intersection Observer API
-- CSS colors, borders, layouts
-
-## Business Domain
-Task Management
-
 ## Assignment
 Implement tasks list with different task views from static data source that should load and scroll smoothly without any glitch / pause
 
