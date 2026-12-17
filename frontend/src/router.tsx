@@ -1,8 +1,9 @@
 import {createBrowserRouter} from 'react-router-dom'
 import Layout from './components/common/Layout/Layout'
 import {RootPage} from "./pages/RootPage";
-import {NotFoundPage} from "./pages/NotFoundPage/NotFoundPage";
-import {PaginationTaskListPage} from "./pages/PaginationTaskListPage/PaginationTaskListPage";
+import {NotFoundPage} from "./pages/NotFoundPage";
+import {PaginationTaskListPage} from "./pages/PaginationTaskListPage";
+import {VirtualizedTaskListPage} from "./pages/VirtualizedTaskListPage";
 
 export const router = createBrowserRouter([
   {
@@ -29,6 +30,15 @@ export const router = createBrowserRouter([
       {
         path: '/pagination',
         element: <PaginationTaskListPage/>,
+      },
+    ],
+  },
+  {
+    element: <Layout />,
+    children: [
+      {
+        path: '/virtualized',
+        element: <VirtualizedTaskListPage/>,
       },
     ],
   },

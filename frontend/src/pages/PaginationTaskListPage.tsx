@@ -1,4 +1,4 @@
-import {PaginationTaskList} from "../../components/PaginationTaskList";
+import {PaginationTaskList} from "../components/PaginationTaskList";
 
 export const PaginationTaskListPage = () => {
     return <PaginationTaskList/>
