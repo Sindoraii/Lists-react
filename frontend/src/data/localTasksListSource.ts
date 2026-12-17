@@ -126,7 +126,7 @@ function createTask(today: Date, overdue: boolean): Task {
  * Creates `count` mock tasks.
  *
  * Every task is created in the past and has a deadline at least two days after
- * its create date; about 25% of them are already overdue.
+ * its creates date; about 25% of them are already overdue.
  */
 export function createTasksList(count: number): Task[] {
   if (count <= 0) {

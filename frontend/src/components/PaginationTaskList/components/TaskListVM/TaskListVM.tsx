@@ -1,5 +1,5 @@
 import {TaskListDataBus} from "../../store/TaskListDataBus";
-import {TaskListEmptyView} from "./components/TaskListEmptyView";
+import {TaskListEmptyView} from "../../../common/TaskListEmptyView";
 import {TasksFilter} from "./components/TasksFilter";
 import {useContextWrapper} from "../../../common/hooks/useContextWrapper";
 
