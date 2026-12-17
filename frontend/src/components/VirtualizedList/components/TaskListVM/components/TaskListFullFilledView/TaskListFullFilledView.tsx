@@ -8,14 +8,13 @@ type TaskListFullFilledViewPropsType = {
 }
 export const TaskListFullFilledView = (props: TaskListFullFilledViewPropsType) => {
     const {tasks} = props;
-    const firstTasks = tasks.slice(0,6);
+    const firstTasks = tasks.slice(0,9);
 
-    // todo: fix scroll container
     return (
-        <TaskListScrollWrapper>
-            <ul className={styles.taskList}>
-                {firstTasks.map((task) => <TaskListItemVM task={task} key={task.id}/>)}
-            </ul>
-        </TaskListScrollWrapper>
+            <TaskListScrollWrapper>
+                <ul className={styles.taskList}>
+                    {firstTasks.map((task) => <TaskListItemVM task={task} key={task.id}/>)}
+                </ul>
+            </TaskListScrollWrapper>
     )
 }
