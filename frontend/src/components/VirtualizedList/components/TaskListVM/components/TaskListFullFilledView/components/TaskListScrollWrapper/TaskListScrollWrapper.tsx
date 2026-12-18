@@ -1,11 +1,10 @@
-import type {PropsWithChildren} from "react";
 import style from "./TaskListScrollWrapper.module.css"
 
-export const TaskListScrollWrapper = (props:PropsWithChildren) => {
-const {children} = props;
+export const TaskListScrollWrapper = (props) => {
+const {children, ref} = props;
 
     return (
-        <div className={style.scrollWrapper}>
+        <div className={style.scrollWrapper} ref={ref}>
             {children}
         </div>
     )

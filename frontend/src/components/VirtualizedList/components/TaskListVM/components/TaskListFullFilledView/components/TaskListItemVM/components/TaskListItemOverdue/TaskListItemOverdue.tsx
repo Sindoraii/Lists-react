@@ -1,12 +1,21 @@
 import styles from "./TaskListItemOverdue.module.css";
 import type {TaskListItemPropsType} from "../../types";
 import {getDescriptionSize} from "../commons/utils/getDescriptionSize";
+import {useEffect, useRef} from "react";
 
 export const TaskListItemOverdue = (props:TaskListItemPropsType) => {
-    const {task} = props;
+    const {task, observer} = props;
+    const elem = useRef(null);
+    console.log('OBSERVER overdue',observer ? observer: "drfsd")
+
+    useEffect(() => {
+        if(observer) {
+            observer.observe(elem.current)
+        }
+    },[])
 
     return (
-        <li className={styles.row}>
+        <li className={styles.row} ref={elem}>
             <article className={styles.content}>
                 <div className={styles.firstSlot}>
                     <header className={`${styles.textWrapper}`}>

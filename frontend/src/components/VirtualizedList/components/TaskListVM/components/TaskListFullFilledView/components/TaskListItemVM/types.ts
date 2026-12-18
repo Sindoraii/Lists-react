@@ -1,5 +1,6 @@
 import type {Task} from "../../../../../../../../data/types";
 
 export type TaskListItemPropsType = {
-    task: Task
+    task: Task,
+    observer?: any;
 }
