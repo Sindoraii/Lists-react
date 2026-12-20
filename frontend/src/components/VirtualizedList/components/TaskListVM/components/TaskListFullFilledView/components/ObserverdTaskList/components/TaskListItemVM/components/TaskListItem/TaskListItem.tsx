@@ -1,12 +1,12 @@
-import styles from "./TaskListItemOverdue.module.css";
+import styles from "./TaskListItem.module.css";
 import type {TaskListItemPropsType} from "../../types";
 import {getDescriptionSize} from "../commons/utils/getDescriptionSize";
 import {useEffect, useRef} from "react";
 
-export const TaskListItemOverdue = (props:TaskListItemPropsType) => {
+export const TaskListItem = (props:TaskListItemPropsType) => {
     const {task, observer} = props;
     const elem = useRef(null);
-    console.log('OBSERVER overdue',observer ? observer: "drfsd")
+    // console.log('OBSERVER overdue',observer ? observer: "drfsd")
 
     useEffect(() => {
         if(observer) {
@@ -23,7 +23,7 @@ export const TaskListItemOverdue = (props:TaskListItemPropsType) => {
                             {task.title}
                         </h4>
                         <p className={styles.description}>
-                            {task.description && getDescriptionSize(task.description)}
+                            {getDescriptionSize(task.description)}
                         </p>
                     </header>
 

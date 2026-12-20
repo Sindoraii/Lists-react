@@ -1,6 +1,11 @@
 import style from "./TaskListScrollWrapper.module.css"
+import type {ReactNode, Ref} from "react";
 
-export const TaskListScrollWrapper = (props) => {
+type TaskListScrollWrapperProps = {
+    children: ReactNode;
+    ref: Ref<HTMLDivElement>;
+};
+export const TaskListScrollWrapper = (props:TaskListScrollWrapperProps) => {
 const {children, ref} = props;
 
     return (

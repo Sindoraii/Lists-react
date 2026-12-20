@@ -7,6 +7,8 @@ export const TaskListItemVM = (props:TaskListItemPropsType) => {
     const {task, observer} = props;
     const isOverdue = calculateDeadline(task.deadlineDate);
 
+    console.log('observer',observer)
+
     // if(observer) {
     //     if (isOverdue) {
     //         return <TaskListItemOverdue task={task} observer={observer}/>
