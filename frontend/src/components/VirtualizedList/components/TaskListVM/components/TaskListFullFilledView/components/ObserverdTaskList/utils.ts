@@ -16,10 +16,16 @@ export const observeFirstTask = (root: RefType, controlsHandler:controlsHandlerT
         }
     }
 
-    const options = {
-        root: root,
-        threshold: 0
+    return  new IntersectionObserver(callback, {root:root});
+}
+
+
+export const observeLastTask = (root: RefType) => {
+    const callback = (entries: IntersectionObserverEntry[]) => {
+        if (entries[0].isIntersecting) {
+            console.log('NEEED to load next')
+        }
     }
 
-    return  new IntersectionObserver(callback, options);
+    return  new IntersectionObserver(callback, {root: root});
 }
