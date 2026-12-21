@@ -3,14 +3,16 @@ import styles from "./ObservedTaskList.module.css";
 import {observeFirstTask} from "./utils";
 import type {Task} from "../../../../../../../../data/types";
 import type {RefType} from "../../../../../../../common/types";
+import type {controlsHandlerType} from "../../types";
 
 type ObservedTaskListPropsType = {
     slidingWindow: Task[],
-    root: RefType
+    root: RefType,
+    controlsHandler: controlsHandlerType
 }
 export const ObservedTaskList = (props:ObservedTaskListPropsType) => {
-    const {slidingWindow, root} = props;
-    const firstTaskObserver = observeFirstTask(root);
+    const {slidingWindow, root, controlsHandler} = props;
+    const firstTaskObserver = observeFirstTask(root,controlsHandler);
 
     if (root) {
         return (
