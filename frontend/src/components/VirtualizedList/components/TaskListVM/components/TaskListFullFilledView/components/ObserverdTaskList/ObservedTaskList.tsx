@@ -2,10 +2,11 @@ import {TaskListItemVM} from "./components/TaskListItemVM";
 import styles from "./ObservedTaskList.module.css";
 import {observeFirstTask} from "./utils";
 import type {Task} from "../../../../../../../../data/types";
+import type {RefType} from "../../../../../../../common/types";
 
 type ObservedTaskListPropsType = {
     slidingWindow: Task[],
-    root: Document | Element | null
+    root: RefType
 }
 export const ObservedTaskList = (props:ObservedTaskListPropsType) => {
     const {slidingWindow, root} = props;

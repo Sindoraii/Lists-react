@@ -1,4 +1,6 @@
-export const observeFirstTask = (root: Document | Element | null) => {
+import type {RefType} from "../../../../../../../common/types";
+
+export const observeFirstTask = (root: RefType) => {
     let firstRender = true;
 
     const callback = (entries: IntersectionObserverEntry[]) => {
