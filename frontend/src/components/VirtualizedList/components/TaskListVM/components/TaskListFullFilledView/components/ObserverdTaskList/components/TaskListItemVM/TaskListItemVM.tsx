@@ -4,10 +4,10 @@ import type {TaskListItemPropsType} from "./types";
 import {TaskListItemOverdue} from "./components/TaskListItemOverdue";
 
 export const TaskListItemVM = (props:TaskListItemPropsType) => {
-    const {task, observer} = props;
+    const {task, observer, ref} = props;
     const isOverdue = calculateDeadline(task.deadlineDate);
 
-    console.log('observer',observer)
+    // console.log('observer',observer)
 
     // if(observer) {
     //     if (isOverdue) {
@@ -17,6 +17,6 @@ export const TaskListItemVM = (props:TaskListItemPropsType) => {
     //     }
     // }
 
-    if (isOverdue) return <TaskListItemOverdue task={task} observer={observer}/>
-    return <TaskListItem task={task} observer={observer}/>
+    if (isOverdue) return <TaskListItemOverdue task={task} observer={observer} ref={ref}/>
+    return <TaskListItem task={task} observer={observer} ref={ref}/>
 }

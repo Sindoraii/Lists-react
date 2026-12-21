@@ -4,15 +4,16 @@ import {observeFirstTask} from "./utils";
 import type {Task} from "../../../../../../../../data/types";
 import type {RefType} from "../../../../../../../common/types";
 import type {controlsHandlerType} from "../../types";
+import {memo, useMemo} from "react";
 
 type ObservedTaskListPropsType = {
     slidingWindow: Task[],
     root: RefType,
     controlsHandler: controlsHandlerType
 }
-export const ObservedTaskList = (props:ObservedTaskListPropsType) => {
+export const ObservedTaskList = memo(function ObservedTaskList(props: ObservedTaskListPropsType) {
     const {slidingWindow, root, controlsHandler} = props;
-    const firstTaskObserver = observeFirstTask(root,controlsHandler);
+    const firstTaskObserver = useMemo(() => observeFirstTask(root, controlsHandler), [root, controlsHandler]);
 
     if (root) {
         return (
@@ -21,6 +22,7 @@ export const ObservedTaskList = (props:ObservedTaskListPropsType) => {
                     if (index === 0) {
                         return <TaskListItemVM task={task} key={task.id} observer={firstTaskObserver}/>
                     }
+
                     return <TaskListItemVM task={task} key={task.id}/>
                 })}
             </ul>
@@ -28,4 +30,4 @@ export const ObservedTaskList = (props:ObservedTaskListPropsType) => {
     }
 
     return null;
-}
+})

@@ -6,11 +6,14 @@ import {useEffect, useRef} from "react";
 export const TaskListItem = (props:TaskListItemPropsType) => {
     const {task, observer} = props;
     const elem = useRef(null);
-    // console.log('OBSERVER overdue',observer ? observer: "drfsd")
+    // console.log('OBSERVER',observer ? observer: "drfsd")
 
     useEffect(() => {
         if(observer) {
             observer.observe(elem.current)
+        }
+        return () => {
+            observer?.disconnect();
         }
     },[])
 

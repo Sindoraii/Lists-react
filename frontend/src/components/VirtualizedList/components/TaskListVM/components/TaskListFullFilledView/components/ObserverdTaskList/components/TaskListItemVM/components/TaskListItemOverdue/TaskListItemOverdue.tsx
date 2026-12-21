@@ -12,6 +12,9 @@ export const TaskListItemOverdue = (props:TaskListItemPropsType) => {
         if(observer) {
             observer.observe(elem.current)
         }
+        return () => {
+            observer?.disconnect();
+        }
     },[])
 
     return (
