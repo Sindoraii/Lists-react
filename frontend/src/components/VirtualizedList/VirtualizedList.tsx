@@ -4,7 +4,7 @@ import {TaskListVM} from "./components/TaskListVM";
 import styles from "./VirtualizedList.module.css";
 
 // stub data for tasks
-const TASKS = createTasksList(10000);
+const TASKS = createTasksList(40);
 export const VirtualizedList = () => {
 
     return (

@@ -20,10 +20,11 @@ export const observeFirstTask = (root: RefType, controlsHandler:controlsHandlerT
 }
 
 
-export const observeLastTask = (root: RefType) => {
-    const callback = (entries: IntersectionObserverEntry[]) => {
+export const observeLastTask = (root: RefType,slidingWindowHandler: () => void) => {
+    const callback = (entries: IntersectionObserverEntry[], observer:IntersectionObserver) => {
         if (entries[0].isIntersecting) {
-            console.log('NEEED to load next')
+            slidingWindowHandler();
+            observer.disconnect();
         }
     }
 

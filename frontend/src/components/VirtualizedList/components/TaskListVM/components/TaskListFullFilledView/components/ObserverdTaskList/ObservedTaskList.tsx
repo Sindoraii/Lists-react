@@ -9,12 +9,13 @@ import {memo, useMemo} from "react";
 type ObservedTaskListPropsType = {
     slidingWindow: Task[],
     root: RefType,
-    controlsHandler: controlsHandlerType
+    controlsHandler: controlsHandlerType,
+    slidingWindowHandler: () => void,
 }
 export const ObservedTaskList = memo(function ObservedTaskList(props: ObservedTaskListPropsType) {
-    const {slidingWindow, root, controlsHandler} = props;
+    const {slidingWindow, root, controlsHandler, slidingWindowHandler} = props;
     const firstTaskObserver = useMemo(() => observeFirstTask(root, controlsHandler), [root, controlsHandler]);
-    const lastTaskObserver = useMemo(() => observeLastTask(root),[root]);
+    const lastTaskObserver = useMemo(() => observeLastTask(root, slidingWindowHandler),[root, slidingWindowHandler]);
 
     if (root) {
         return (
