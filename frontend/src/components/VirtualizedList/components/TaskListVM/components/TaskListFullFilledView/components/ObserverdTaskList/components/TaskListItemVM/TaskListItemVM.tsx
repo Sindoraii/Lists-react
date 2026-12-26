@@ -16,7 +16,7 @@ export const TaskListItemVM = (props:TaskListItemPropsType) => {
     //      return <TaskListItem task={task} observer={observer}/>
     //     }
     // }
-
-    if (isOverdue) return <TaskListItemOverdue task={task} observer={observer} ref={ref}/>
-    return <TaskListItem task={task} observer={observer} ref={ref}/>
+/* todo: fix type for ids*/
+    if (isOverdue) return <TaskListItemOverdue id={task.id} task={task} observer={observer} ref={ref}/>
+    return <TaskListItem id={task.id} task={task} observer={observer} ref={ref}/>
 }

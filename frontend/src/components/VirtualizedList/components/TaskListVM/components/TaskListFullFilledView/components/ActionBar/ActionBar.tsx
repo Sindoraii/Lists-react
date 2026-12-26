@@ -3,15 +3,16 @@ import type {ControlsType} from "../../types";
 import {Button} from "../../../../../../../common/UI/Button";
 
 export type ActionBarPropsType = {
-    controls: ControlsType
+    controls: ControlsType,
+    toTop: () => void
 }
 export const ActionBar = (props:ActionBarPropsType) => {
-    const {controls} = props;
+    const {controls, toTop} = props;
 
     if(controls.toBackButton || controls.toTopButton) {
         return (
             <article className={styles.actions}>
-                {controls.toTopButton && <Button text={"TO TOP"} onClick={() => console.log('CLICK to top')}/>}
+                {controls.toTopButton && <Button text={"TO TOP"} onClick={toTop}/>}
                 {controls.toBackButton && <Button text={"TO BACK"} onClick={() => console.log('CLICK to back')}/>}
             </article>
         )
