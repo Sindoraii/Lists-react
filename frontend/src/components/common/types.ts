@@ -1,1 +1,1 @@
-export type RefType = Document | Element | null;
+export type RefType = HTMLElement  | null;

@@ -23,24 +23,19 @@ export const TaskListFullFilledView = (props: TaskListFullFilledViewPropsType) =
     console.log('tasks ', tasks)
     let startRef = useRef(START_INDEX_SLIDING_WINDOW);
     let endRef = useRef(END_INDEX_SLIDING_WINDOW);
-    const [isObserved, setIsObserved] = useState(true); // flag to stop observers for scrolling to top by "toTop" button
-    console.log('isObserver',isObserved)
     const [slidingWindow, setSlidingWindow] = useState<Task[]>(() => tasks.slice(START_INDEX_SLIDING_WINDOW, END_INDEX_SLIDING_WINDOW))
-
     const getElem = useCallback((elem: RefType) => {
         if (!elem) return;
         setRoot(elem)
     }, [])
 
-    const toTop = () => {
-        /* todo: turn on isObserved flag*/
-        setIsObserved(false);
 
+    const toTop = () => {
         // to avoid re-render
         if (startRef.current !== START_INDEX_SLIDING_WINDOW) {
-            console.log('START REF', startRef)
             setSlidingWindow(tasks.slice(START_INDEX_SLIDING_WINDOW, END_INDEX_SLIDING_WINDOW));
-            // setIsObserved(true);
+            startRef.current = 0;
+            endRef.current = 9;
         }
 
         root?.scrollTo({
@@ -51,8 +46,6 @@ export const TaskListFullFilledView = (props: TaskListFullFilledViewPropsType) =
     }
 
     const slidingWindowHandler = useCallback((direction: 'down' | 'up', step: number) => {
-        console.log('isObserverd into handler', isObserved)
-        if(!isObserved) return;
         if (step !== Math.floor(step)) {
             console.error("slidingWindowHandler: step is not integer")
             return;
@@ -83,7 +76,7 @@ export const TaskListFullFilledView = (props: TaskListFullFilledViewPropsType) =
             startRef.current = nextStart;
             endRef.current = nextEnd;
         }
-    }, [tasks, isObserved])
+    }, [tasks])
 
     const controlsHandler: controlsHandlerType = useCallback((newControls) => {
         setControls((prevState) => {
@@ -104,7 +97,6 @@ export const TaskListFullFilledView = (props: TaskListFullFilledViewPropsType) =
                     controlsHandler={controlsHandler}
                     slidingWindowHandler={slidingWindowHandler}
                     startRef={startRef.current}
-                    isObserved={isObserved}
                 />
             </TaskListScrollWrapper>
             <ActionBar controls={controls} toTop={toTop}/>
