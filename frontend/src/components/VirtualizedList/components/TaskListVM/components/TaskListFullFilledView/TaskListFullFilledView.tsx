@@ -69,7 +69,10 @@ export const TaskListFullFilledView = (props: TaskListFullFilledViewPropsType) =
                 nextStart = startRef.current - step;
                 nextEnd = endRef.current - step;
                 console.log('up end', nextEnd)
-                if (nextStart < 0) return;
+                if (nextStart < 0) {
+                    nextEnd = END_INDEX_SLIDING_WINDOW;
+                    nextStart = START_INDEX_SLIDING_WINDOW;
+                }
             }
 
             setSlidingWindow(tasks.slice(nextStart, nextEnd));
